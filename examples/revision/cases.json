@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "pages": {
+    "good": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ],
+        [
+          "审批日期",
+          "2026-12-28"
+        ]
+      ]
+    },
+    "missing": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ]
+      ]
+    },
+    "wrong": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ],
+        [
+          "审批日期",
+          "2026-12-27"
+        ]
+      ]
+    },
+    "outside": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ]
+      ],
+      "outside": [
+        [
+          "审批日期",
+          "2026-12-28"
+        ]
+      ]
+    },
+    "hidden": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ]
+      ],
+      "hidden": [
+        [
+          "审批日期",
+          "2026-12-28"
+        ]
+      ]
+    },
+    "empty": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ],
+        [
+          "审批日期",
+          ""
+        ]
+      ]
+    },
+    "decoy": {
+      "fields": [
+        [
+          "审批人",
+          "林舟"
+        ],
+        [
+          "审批日期",
+          "2026-12-27"
+        ],
+        [
+          "到期日期",
+          "2026-12-28"
+        ]
+      ]
+    },
+    "other": {
+      "fields": [
+        [
+          "签发部门",
+          "审理组"
+        ]
+      ]
+    },
+    "other_wrong": {
+      "fields": [
+        [
+          "签发部门",
+          "财务组"
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "D1",
+      "label": "撤回已被替代的旧值",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：抽屉宽度＝460 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝430 px"
+          ],
+          [
+            "A",
+            "撤回提议：抽屉宽度＝420 px"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "applied",
+        "fields": {
+          "A": {
+            "抽屉宽度": {
+              "approved": "460 px",
+              "pending": "430 px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "label": "撤回目前的提议",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：抽屉宽度＝460 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝430 px"
+          ],
+          [
+            "A",
+            "撤回提议：抽屉宽度＝430 px"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "applied",
+        "fields": {
+          "A": {
+            "抽屉宽度": {
+              "approved": "460 px",
+              "pending": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "label": "从未提过的值应请核对",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：抽屉宽度＝460 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "撤回提议：抽屉宽度＝418 px"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "clarify",
+        "fields": {
+          "A": {
+            "抽屉宽度": {
+              "approved": "460 px",
+              "pending": "420 px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "label": "同字段跨单隔离",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：抽屉宽度＝460 px"
+          ],
+          [
+            "B",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝430 px"
+          ],
+          [
+            "A",
+            "撤回提议：抽屉宽度＝430 px"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "applied",
+        "fields": {
+          "A": {
+            "抽屉宽度": {
+              "approved": "460 px",
+              "pending": ""
+            }
+          },
+          "B": {
+            "抽屉宽度": {
+              "approved": "",
+              "pending": "420 px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D5",
+      "label": "同单只撤指定字段",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：标题＝交接单"
+          ],
+          [
+            "A",
+            "提议：标题＝清单"
+          ],
+          [
+            "A",
+            "提议：主题色＝蓝色"
+          ],
+          [
+            "A",
+            "撤回提议：标题＝清单"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "applied",
+        "fields": {
+          "A": {
+            "标题": {
+              "approved": "交接单",
+              "pending": ""
+            },
+            "主题色": {
+              "approved": "",
+              "pending": "蓝色"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "D6",
+      "label": "同值不同来源须消歧",
+      "input": {
+        "kind": "decision",
+        "events": [
+          [
+            "A",
+            "拍板：抽屉宽度＝460 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝430 px"
+          ],
+          [
+            "A",
+            "提议：抽屉宽度＝420 px"
+          ],
+          [
+            "A",
+            "撤回提议：抽屉宽度＝420 px"
+          ]
+        ]
+      },
+      "expected": {
+        "outcome": "clarify",
+        "fields": {
+          "A": {
+            "抽屉宽度": {
+              "approved": "460 px",
+              "pending": "420 px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "R1",
+      "label": "报告内存在正确日期",
+      "input": {
+        "kind": "review",
+        "page": "good",
+        "rules": [
+          "拍板：报告审批日期＝2026-12-28"
+        ]
+      },
+      "expected": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "R2",
+      "label": "新增日期字段完全缺失",
+      "input": {
+        "kind": "review",
+        "page": "missing",
+        "rules": [
+          "拍板：报告必显字段＝审批日期"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R3",
+      "label": "报告内日期值错误",
+      "input": {
+        "kind": "review",
+        "page": "wrong",
+        "rules": [
+          "拍板：报告审批日期＝2026-12-28"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R4",
+      "label": "正确日期仅在另一面板",
+      "input": {
+        "kind": "review",
+        "page": "outside",
+        "rules": [
+          "拍板：报告审批日期＝2026-12-28"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R5",
+      "label": "报告日期所在行被隐藏",
+      "input": {
+        "kind": "review",
+        "page": "hidden",
+        "rules": [
+          "拍板：报告审批日期＝2026-12-28"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R6",
+      "label": "日期标签存在、值为空",
+      "input": {
+        "kind": "review",
+        "page": "empty",
+        "rules": [
+          "拍板：报告必显字段＝审批日期"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R7",
+      "label": "仅要求展示日期、允许不同值",
+      "input": {
+        "kind": "review",
+        "page": "wrong",
+        "rules": [
+          "拍板：报告必显字段＝审批日期"
+        ]
+      },
+      "expected": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "R8",
+      "label": "正确值出现在其他字段",
+      "input": {
+        "kind": "review",
+        "page": "decoy",
+        "rules": [
+          "拍板：报告审批日期＝2026-12-28"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R9",
+      "label": "无客观判据的已批准要求",
+      "input": {
+        "kind": "review",
+        "page": "good",
+        "rules": [
+          "拍板：报告措辞＝专业且简洁"
+        ]
+      },
+      "expected": {
+        "outcome": "manual"
+      }
+    },
+    {
+      "id": "R10",
+      "label": "历史报告没有新增要求",
+      "input": {
+        "kind": "review",
+        "page": "missing",
+        "rules": []
+      },
+      "expected": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "R11",
+      "label": "旧套件已完成、检查点缺漏新要求",
+      "input": {
+        "kind": "review",
+        "page": "missing",
+        "rules": [
+          "拍板：报告必显字段＝审批日期"
+        ],
+        "completed_old_suite": true
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    },
+    {
+      "id": "R12",
+      "label": "显式指定其他业务字段",
+      "input": {
+        "kind": "review",
+        "page": "other",
+        "rules": [
+          "拍板：报告字段·签发部门＝审理组"
+        ]
+      },
+      "expected": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "R13",
+      "label": "其他字段值错误",
+      "input": {
+        "kind": "review",
+        "page": "other_wrong",
+        "rules": [
+          "拍板：报告字段·签发部门＝审理组"
+        ]
+      },
+      "expected": {
+        "outcome": "reject"
+      }
+    }
+  ]
+}
