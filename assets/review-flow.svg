@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="364" viewBox="0 0 412 364" role="img" aria-labelledby="title desc">
+  <title id="title">一次改稿中的开发与审校交接</title>
+  <desc id="desc">员工选 V2 为基线，按已确认的宽度改稿。开发 Bot 提交 V7，审校 Bot 在浏览器中测得 436 px，但调期后重开详情的检查没有通过。审校 Bot 退回失败项，开发 Bot 基于 V7 修成 V8。审校 Bot 重跑同一组浏览器检查，10 项全部通过。</desc>
+  <rect x=".5" y=".5" width="411" height="363" rx="13" fill="#fbfcfd" stroke="#cbd5df"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#202b37">
+    <rect x="16" y="13" width="380" height="39" rx="7" fill="#edf1f4"/>
+    <text x="29" y="39" font-size="18" font-weight="650">员工交单</text>
+    <text x="118" y="39" font-size="17">选 V2，按已确认的宽度改稿</text>
+
+    <path d="M75 52V70" stroke="#657583" stroke-width="1.8" fill="none"/>
+    <path d="m70 65 5 5 5-5" stroke="#657583" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="19" y="74" width="112" height="36" rx="9" fill="#e4edf8" stroke="#bbcede"/>
+    <rect x="281" y="74" width="112" height="36" rx="9" fill="#dfefeb" stroke="#b4d5ca"/>
+    <text x="75" y="99" text-anchor="middle" font-size="19" font-weight="650" fill="#20466b">开发 Bot</text>
+    <text x="337" y="99" text-anchor="middle" font-size="19" font-weight="650" fill="#165446">审校 Bot</text>
+    <path d="M75 111V301M337 111V305" fill="none" stroke="#a2b0bc" stroke-width="1.6" stroke-dasharray="3 5"/>
+
+    <text x="206" y="135" text-anchor="middle" font-size="18" font-weight="650">提交 V7</text>
+    <path d="M75 146H334m-8-5 8 5-8 5" fill="none" stroke="#334e6c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="75" cy="146" r="3.6" fill="#334e6c"/>
+    <text x="327" y="174" text-anchor="end" font-size="17">浏览器实测宽度 436 px</text>
+    <text x="327" y="196" text-anchor="end" font-size="17" fill="#89481e">调期后重开详情的检查未通过</text>
+
+    <text x="206" y="224" text-anchor="middle" font-size="18" font-weight="650" fill="#89481e">退回失败项</text>
+    <path d="M337 235H78m8-5-8 5 8 5" fill="none" stroke="#985327" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="337" cy="235" r="3.6" fill="#985327"/>
+    <text x="85" y="262" font-size="17">在 V7 上返修</text>
+
+    <text x="206" y="286" text-anchor="middle" font-size="18" font-weight="650">提交 V8</text>
+    <path d="M75 297H334m-8-5 8 5-8 5" fill="none" stroke="#334e6c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="75" cy="297" r="3.6" fill="#334e6c"/>
+    <rect x="73" y="313" width="303" height="35" rx="7" fill="#e3f1ec"/>
+    <text x="225" y="337" text-anchor="middle" font-size="17" font-weight="650" fill="#165446">同一组检查复测，10 项全部通过</text>
+  </g>
+</svg>
